@@ -1,329 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Maroof Ashraf | Finance Portfolio</title>
-  <meta name="description" content="Maroof Ashraf: Integrated MBA graduate of the University of Kashmir (2020) and Investigation Specialist at Amazon. Equity research, corporate finance, investment banking and portfolio management." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maroof Ashraf | Investigation Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0a1628;
-      --gold: #c9a96a;
-      --green: #4fd1a1;
-      --ivory: #f5f1e8;
-      --muted: rgba(245, 241, 232, 0.72);
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      /* Set --bg to the exact background colour of your video so the edges blend */
+      --bg: #ffffff;
+      --ink: #14213d;
+      --muted: #5c6577;
+      --green: #1b8a5a;
+      --red: #c8443f;
+      --video-x: 80%;   /* laptop only: 0% = video far left, 100% = far right */
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { min-height: 100%; }
-
+    html, body { height: 100%; background: var(--bg); }
     body {
-      font-family: var(--sans);
-      background: var(--navy);   /* shown while the video loads */
-      color: var(--ivory);
-      overflow-x: hidden;
-    }
-
-    /* ---------- Background video ---------- */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; width: 100%; overflow: hidden; }
-
-    .hero__video {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-
-    .hero__overlay {
-      position: absolute; inset: 0; z-index: 1;
-      background:
-        linear-gradient(180deg, rgba(10,22,40,.72) 0%, rgba(10,22,40,.48) 45%, rgba(10,22,40,.90) 100%);
-    }
-
-    /* ---------- Decorative animated chart ---------- */
-    .chart {
-      position: absolute; z-index: 1;
-      right: 0; bottom: 120px;
-      width: min(62vw, 820px); height: auto;
-      opacity: .55;
-      pointer-events: none;
-    }
-    .chart .grid line { stroke: rgba(245,241,232,.08); stroke-width: 1; }
-    .chart .line {
-      fill: none; stroke: var(--gold); stroke-width: 2.5;
-      stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 1600; stroke-dashoffset: 1600;
-      animation: draw 3.2s .4s ease-out forwards;
-    }
-    .chart .area { fill: url(#fade); opacity: 0; animation: show 1.6s 2.4s ease-out forwards; }
-    .chart .dot { fill: var(--gold); opacity: 0; animation: show .6s 3.4s ease-out forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes show { to { opacity: 1; } }
-
-    /* ---------- Layout ---------- */
-    .hero__content {
-      position: relative; z-index: 2;
-      min-height: 100vh; min-height: 100svh;
-      display: flex; flex-direction: column;
-      padding: clamp(20px, 4vw, 48px);
-      padding-bottom: 0;
-    }
-
-    /* ---------- Top bar ---------- */
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-
-    .brand {
-      font-family: var(--serif);
-      font-size: 1.5rem; font-weight: 600;
-      letter-spacing: .04em;
-      color: var(--ivory); text-decoration: none;
-    }
-    .brand span { color: var(--gold); }
-
-    .nav { display: flex; gap: clamp(16px, 3vw, 40px); list-style: none; flex-wrap: wrap; }
-    .nav a {
-      color: var(--ivory); text-decoration: none;
-      font-size: .8rem; font-weight: 400;
-      letter-spacing: .16em; text-transform: uppercase;
-      padding-bottom: 6px;
-      border-bottom: 1px solid transparent;
-      transition: color .25s, border-color .25s;
-    }
-    .nav a:hover, .nav a:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
-
-    /* ---------- Centre text ---------- */
-    .intro {
-      flex: 1;
-      display: flex; flex-direction: column; justify-content: center;
-      max-width: 780px;
-      padding: 40px 0;
-    }
-    .eyebrow {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      font-size: .78rem; letter-spacing: .26em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 22px;
-    }
-    .eyebrow .up { color: var(--green); font-size: .7rem; }
-
-    h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(2.8rem, 8vw, 6rem);
-      line-height: 1.02;
-      margin-bottom: 24px;
-    }
-    h1 em { font-style: italic; color: var(--gold); }
-
-    .tagline {
-      font-size: clamp(1rem, 1.6vw, 1.15rem);
-      font-weight: 300; line-height: 1.75;
-      color: var(--muted); max-width: 580px;
-      margin-bottom: 26px;
-    }
-
-    /* Focus-area chips */
-    .focus { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; list-style: none; }
-    .focus li {
-      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
-      padding: 9px 14px;
-      border: 1px solid rgba(201,169,106,.45);
-      background: rgba(10,22,40,.45);
-      backdrop-filter: blur(4px);
-    }
-    .focus li::before { content: "▲ "; color: var(--green); font-size: .6rem; }
-
-    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn {
-      display: inline-block; text-decoration: none;
-      font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
-      padding: 15px 30px; border: 1px solid var(--gold);
-      transition: background .25s, color .25s, border-color .25s;
-    }
-    .btn--solid { background: var(--gold); color: var(--navy); font-weight: 500; }
-    .btn--solid:hover { background: transparent; color: var(--gold); }
-    .btn--ghost { color: var(--ivory); border-color: rgba(245,241,232,.4); }
-    .btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-    /* ---------- Ticker tape ---------- */
-    .ticker {
-      margin: 0 calc(-1 * clamp(20px, 4vw, 48px));
+      font-family: "DM Sans", Helvetica, Arial, sans-serif;
+      color: var(--ink);
       overflow: hidden;
-      border-top: 1px solid rgba(245,241,232,.18);
-      border-bottom: 1px solid rgba(245,241,232,.18);
-      background: rgba(10,22,40,.6);
-      backdrop-filter: blur(4px);
-    }
-    .ticker__track {
-      display: flex; width: max-content;
-      animation: scroll 38s linear infinite;
-    }
-    .ticker:hover .ticker__track { animation-play-state: paused; }
-    .ticker__item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 14px 30px;
-      font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
-      white-space: nowrap; color: var(--ivory);
-    }
-    .ticker__item b { font-weight: 500; color: var(--gold); }
-    .ticker__item i { font-style: normal; color: var(--green); font-size: .62rem; }
-    @keyframes scroll { to { transform: translateX(-50%); } }
-
-    /* ---------- Footer links ---------- */
-    .footer {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px;
-      padding: 20px 0 24px;
-      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .socials { display: flex; gap: 24px; }
-    .socials a { color: var(--muted); text-decoration: none; transition: color .25s; }
-    .socials a:hover, .socials a:focus-visible { color: var(--gold); outline: none; }
-
-    /* ---------- Small screens ---------- */
-    @media (max-width: 640px) {
-      .nav { gap: 14px; }
-      .nav a { font-size: .68rem; letter-spacing: .1em; }
-      .brand { font-size: 1.2rem; }
-      .chart { width: 100vw; bottom: 150px; opacity: .35; }
     }
 
-    /* Respect people who prefer less motion */
-    @media (prefers-reduced-motion: reduce) {
-      .hero__video { display: none; }
-      .hero { background: var(--navy) url("assets/poster.jpg") center / cover no-repeat; }
-      .ticker__track { animation: none; }
-      .chart .line { animation: none; stroke-dashoffset: 0; }
-      .chart .area, .chart .dot { animation: none; opacity: 1; }
+    /* ---------- video ---------- */
+    .video-wrap { position: fixed; inset: 0; z-index: 0; background: var(--bg); }
+    .video-wrap video {
+      width: 100%; height: 100%;
+      object-fit: contain;                 /* laptop: show the WHOLE frame, face included */
+      object-position: var(--video-x) center;
     }
+
+    /* ---------- moving candlestick chart ---------- */
+    #chart {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      width: 100%; height: 30vh; z-index: 1;
+      pointer-events: none; opacity: 0.38;
+      -webkit-mask-image: linear-gradient(to top, #000 45%, transparent);
+              mask-image: linear-gradient(to top, #000 45%, transparent);
+    }
+
+    /* ---------- text ---------- */
+    .content {
+      position: relative; z-index: 2;
+      height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+      width: min(46vw, 560px);
+      margin-left: clamp(1.5rem, 6vw, 6rem);
+      padding: 2rem 0;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+    }
+    .edu { margin-top: 1.4rem; font-size: 1.05rem; font-weight: 500; }
+    .role { margin-top: 0.35rem; font-size: 1.05rem; color: var(--muted); }
+
+    .quote {
+      margin-top: 1.8rem; padding-left: 1rem;
+      border-left: 3px solid var(--green);
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic; font-size: 1.2rem; line-height: 1.45;
+      min-height: 5.2em;
+      transition: opacity 0.6s ease;
+    }
+    .quote.fade { opacity: 0; }
+    .quote cite {
+      display: block; margin-top: 0.4rem;
+      font-family: "DM Sans", Helvetica, Arial, sans-serif;
+      font-style: normal; font-size: 0.9rem; color: var(--muted);
+    }
+
+    nav { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    nav a {
+      color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      padding: 0.6rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 999px;
+      background: rgba(255,255,255,0.6);
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a:focus-visible { background: var(--ink); color: #fff; outline: none; }
+    nav a:focus-visible { box-shadow: 0 0 0 3px rgba(20,33,61,0.25); }
+
+    /* ---------- phones: full-screen video, text at the bottom ---------- */
+    @media (max-width: 899px) {
+      .video-wrap video { object-fit: cover; object-position: center top; }
+      #chart { height: 22vh; opacity: 0.28; }
+      .content {
+        width: 100%; margin: 0;
+        justify-content: flex-end; text-align: center; align-items: center;
+        padding: 2rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(to top, rgba(255,255,255,0.94) 58%, rgba(255,255,255,0));
+      }
+      h1 { font-size: 2.1rem; }
+      .edu, .role { font-size: 0.98rem; }
+      .quote { margin-top: 1rem; padding: 0; border: 0; font-size: 1.02rem; min-height: 4.6em; }
+      nav { justify-content: center; margin-top: 1.1rem; gap: 0.5rem; }
+      nav a { padding: 0.5rem 0.95rem; font-size: 0.88rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .quote { transition: none; } }
   </style>
 </head>
-
 <body>
-  <main class="hero">
 
-    <!--
-      VIDEO NOTES
-      - "muted" + "playsinline" are REQUIRED for autoplay to work on Chrome, Safari and iPhones.
-      - Keep the file under ~8 MB (1080p, 10-20 seconds, H.264 .mp4) so the page loads fast.
-      - poster = the still image shown until the video starts.
-    -->
-    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg" aria-hidden="true">
-      <source src="assets/hero.webm" type="video/webm" />
-      <source src="assets/hero.mp4" type="video/mp4" />
+  <div class="video-wrap">
+    <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+      <source src="intro.mp4" type="video/mp4">
     </video>
-    <div class="hero__overlay"></div>
+  </div>
 
-    <!-- Decorative rising chart (no data, purely visual) -->
-    <svg class="chart" viewBox="0 0 800 360" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c9a96a" stop-opacity=".35" />
-          <stop offset="100%" stop-color="#c9a96a" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <g class="grid">
-        <line x1="0" y1="60"  x2="800" y2="60" />
-        <line x1="0" y1="140" x2="800" y2="140" />
-        <line x1="0" y1="220" x2="800" y2="220" />
-        <line x1="0" y1="300" x2="800" y2="300" />
-      </g>
-      <path class="area" d="M0,300 L60,270 L120,285 L190,240 L250,252 L320,200 L390,214 L460,160 L530,176 L600,110 L670,128 L740,60 L800,40 L800,360 L0,360 Z" />
-      <polyline class="line" points="0,300 60,270 120,285 190,240 250,252 320,200 390,214 460,160 530,176 600,110 670,128 740,60 800,40" />
-      <circle class="dot" cx="800" cy="40" r="5" />
-    </svg>
+  <canvas id="chart" aria-hidden="true"></canvas>
 
-    <div class="hero__content">
+  <main class="content">
+    <h1>MAROOF ASHRAF</h1>
+    <p class="edu">Integrated MBA in Finance, University of Kashmir, 2020</p>
+    <p class="role">Investigation Specialist at Amazon</p>
 
-      <!-- Top bar: name + navigation -->
-      <header class="topbar">
-        <a href="index.html" class="brand">Maroof Ashraf<span>.</span></a>
-        <nav aria-label="Primary">
-          <ul class="nav">
-            <li><a href="about.html">About</a></li>
-            <li><a href="education.html">Education</a></li>
-            <li><a href="experience.html">Experience</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-      </header>
+    <blockquote class="quote" id="quote"></blockquote>
 
-      <!-- Main message -->
-      <section class="intro">
-        <p class="eyebrow">Investigation Specialist, Amazon <span class="up">▲</span> Integrated MBA, University of Kashmir</p>
-        <h1>Turning numbers into <em>decisions.</em></h1>
-        <p class="tagline">
-          Integrated MBA graduate of the University of Kashmir (2020) and Investigation Specialist at Amazon.
-          I bring an analytical, detail-first approach to the markets and to the companies behind them.
-        </p>
-
-        <ul class="focus" aria-label="Areas of focus">
-          <li>Equity Research</li>
-          <li>Corporate Finance</li>
-          <li>Investment Banking</li>
-          <li>Portfolio Management</li>
-        </ul>
-
-        <div class="cta">
-          <a class="btn btn--solid" href="assets/Maroof-Ashraf-Resume.pdf" target="_blank" rel="noopener">View Resume</a>
-          <a class="btn btn--ghost" href="education.html">Education</a>
-          <a class="btn btn--ghost" href="projects.html">Projects</a>
-        </div>
-      </section>
-
-      <!-- Ticker tape (hover to pause). The list is repeated twice so the loop is seamless. -->
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span class="ticker__item"><b>Equity Research</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Valuation</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Corporate Finance</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Financial Modelling</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Investment Banking</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Risk Analysis</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Portfolio Management</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Due Diligence</b> <i>▲</i></span>
-
-          <span class="ticker__item"><b>Equity Research</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Valuation</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Corporate Finance</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Financial Modelling</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Investment Banking</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Risk Analysis</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Portfolio Management</b> <i>▲</i></span>
-          <span class="ticker__item"><b>Due Diligence</b> <i>▲</i></span>
-        </div>
-      </div>
-
-      <!-- Bottom bar -->
-      <footer class="footer">
-        <span>© 2026 Maroof Ashraf</span>
-        <div class="socials">
-          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:you@example.com">Email</a>
-        </div>
-      </footer>
-
-    </div>
+    <nav aria-label="Main">
+      <a href="resume.pdf">Resume</a>
+      <a href="education.html">Education</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="mailto:you@example.com">Contact</a>
+    </nav>
   </main>
 
-  <script>
-    // Some browsers block autoplay (e.g. Low Power Mode on iPhone).
-    // This retries once and, if it still fails, the poster image stays visible.
-    const v = document.querySelector(".hero__video");
-    if (v) {
-      v.play().catch(() => {
-        document.addEventListener("touchstart", () => v.play(), { once: true });
-      });
-    }
-  </script>
+<script>
+/* ---------- rotating finance quotes ---------- */
+const quotes = [
+  { t: "Risk comes from not knowing what you’re doing.", a: "Warren Buffett" },
+  { t: "Price is what you pay. Value is what you get.", a: "Warren Buffett" },
+  { t: "The individual investor should act consistently as an investor and not as a speculator.", a: "Benjamin Graham" }
+];
+const qEl = document.getElementById("quote");
+let qi = 0;
+function showQuote() {
+  qEl.innerHTML = "“" + quotes[qi].t + "”<cite>" + quotes[qi].a + "</cite>";
+}
+showQuote();
+setInterval(() => {
+  qEl.classList.add("fade");
+  setTimeout(() => { qi = (qi + 1) % quotes.length; showQuote(); qEl.classList.remove("fade"); }, 600);
+}, 7000);
+
+/* ---------- moving red/green candlestick chart ---------- */
+const cv = document.getElementById("chart"), ctx = cv.getContext("2d");
+const GREEN = "#1b8a5a", RED = "#c8443f", STEP = 16, BODY = 9, SPEED = 22; /* px per second */
+let price = 100, candles = [], offset = 0, last = 0, W = 0, Hh = 0;
+
+function nextCandle() {
+  const o = price, c = o + (Math.random() - 0.47) * 7;
+  const h = Math.max(o, c) + Math.random() * 3.5, l = Math.min(o, c) - Math.random() * 3.5;
+  price = c; return { o, c, h, l };
+}
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = cv.clientWidth; Hh = cv.clientHeight;
+  cv.width = W * dpr; cv.height = Hh * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const need = Math.ceil(W / STEP) + 3;
+  while (candles.length < need) candles.push(nextCandle());
+}
+function draw(ts) {
+  const dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+  if (!reduce) {
+    offset += SPEED * dt;
+    while (offset >= STEP) { offset -= STEP; candles.shift(); candles.push(nextCandle()); }
+  }
+  ctx.clearRect(0, 0, W, Hh);
+  const vis = candles.slice(0, Math.ceil(W / STEP) + 2);
+  let lo = Infinity, hi = -Infinity;
+  vis.forEach(c => { lo = Math.min(lo, c.l); hi = Math.max(hi, c.h); });
+  const pad = 8, y = v => Hh - pad - ((v - lo) / (hi - lo || 1)) * (Hh - pad * 2);
+
+  /* faint grid */
+  ctx.strokeStyle = "rgba(20,33,61,0.08)"; ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { const gy = (Hh / 4) * i; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+  /* close-price line */
+  ctx.beginPath();
+  vis.forEach((c, i) => { const x = i * STEP - offset + BODY / 2; i ? ctx.lineTo(x, y(c.c)) : ctx.moveTo(x, y(c.c)); });
+  ctx.strokeStyle = "rgba(20,33,61,0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+  /* candles */
+  vis.forEach((c, i) => {
+    const x = i * STEP - offset, up = c.c >= c.o, col = up ? GREEN : RED;
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x + BODY / 2, y(c.h)); ctx.lineTo(x + BODY / 2, y(c.l)); ctx.stroke();
+    const top = y(Math.max(c.o, c.c)), h = Math.max(2, Math.abs(y(c.o) - y(c.c)));
+    ctx.fillRect(x, top, BODY, h);
+  });
+  requestAnimationFrame(draw);
+}
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.addEventListener("resize", resize);
+resize(); requestAnimationFrame(draw);
+</script>
 </body>
 </html>
